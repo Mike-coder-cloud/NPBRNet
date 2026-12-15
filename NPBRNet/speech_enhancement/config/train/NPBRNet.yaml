@@ -1,0 +1,56 @@
+seed: 777
+mode: 'train'
+use_cuda: 1 # 1 for True, 0 for False
+
+checkpoint_dir: 'checkpoints/NPBRNet'
+network: "NPBRNet"  ##network type
+noise_loss_weight: 0.1  # auxiliary noise-posterior supervision
+perceptual_spectral_loss_weight: 0.1
+routing_smoothness_weight: 0.01
+routing_entropy_weight: 0.002
+use_noise_adaptive_band: 1
+erb_bands: 24  # perceptual micro-bands used by the auditory router
+use_aasfe: 1                 # adaptive auditory spectral front-end
+use_perceptual_compression: 0 # legacy fixed-compressor switch
+aasfe_hidden_channels: 8
+aasfe_max_log_gain: 0.35
+auditory_cutoff_hz: 1500.0
+high_erb_bands: 32
+use_depthwise_separable: 1
+realtime_sparse_stages: 1
+auditory_inference_top_k: 2
+encoder_only_npbr: 1  # NPBR innovation is confined to the encoder
+use_cstm: 1   # multi-scale attention in Encoder only
+use_ftfg: 1   # causal time-frequency gating at the bottleneck
+train_from_last_checkpoint: 0  # v2 tensor shapes differ; train a fresh checkpoint
+init_checkpoint_path: 'None'
+
+
+sampling_rate: 16000
+
+## FFT Parameters
+win_type: 'hanning'
+win_len: 640   # preserve the original STFT front end
+win_inc: 320
+fft_len: 640
+
+# Train
+tr_list: 'data/tr_demand_28_spks_16k.scp'
+cv_list: 'data/cv_demand_testset_16k.scp'
+
+init_learning_rate: 0.001 #learning rate for a new training
+finetune_learning_rate: 0.0002 #learning rate for a finetune training
+max_epoch: 20
+
+weight_decay: 0.00001
+clip_grad_norm: 10
+
+# Log
+
+
+# # dataset
+num_workers: 2
+batch_size: 4
+accu_grad: 2  # accumulate multiple batch sizes for one back-propagation updating
+effec_batch_size: 8  # per GPU, only used if accu_grad is set to 1, must be multiple times of batch size
+max_length: 1         # truncate the utterances in dataloader, in seconds

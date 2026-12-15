@@ -1,0 +1,34 @@
+#!/bin/bash 
+mode: 'inference'
+use_cuda: 1 # 1 for True, 0 for False
+num_gpu: 1
+sampling_rate: 16000
+network: "NPBRNet"  ##network type
+use_noise_adaptive_band: 1
+erb_bands: 24
+use_aasfe: 1
+use_perceptual_compression: 0
+aasfe_hidden_channels: 8
+aasfe_max_log_gain: 0.35
+auditory_cutoff_hz: 1500.0
+high_erb_bands: 32
+use_depthwise_separable: 1
+realtime_sparse_stages: 1
+auditory_inference_top_k: 2
+encoder_only_npbr: 1
+use_cstm: 1
+use_ftfg: 1
+checkpoint_dir: "checkpoints/NPBRNet"
+
+input_path: "data/cv_demand_testset_16k.scp"  # an input dir or input scp file
+output_dir: "outputs/NPBRNet" ## output dir to store processed audio
+
+# decode parameters
+one_time_decode_length: 120 #maximum segment length for one-pass decoding (seconds), longer audio  will use segmented decoding
+decode_window: 1 #one-pass decoding length
+
+# FFT parameters
+win_type: 'hanning'
+win_len: 640
+win_inc: 320
+fft_len: 640
